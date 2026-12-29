@@ -5,9 +5,47 @@ st.set_page_config(page_title="Orbit", page_icon="🌙", layout="centered")
 st.markdown(
     """
     <style>
-    .stApp { background: #f7f7fb; }
-    [data-testid="stSidebar"] { background: #f0edff; }
-    .block-container { max-width: 760px; padding-top: 2rem; }
+    :root {
+        color-scheme: light;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        background: #ffffff;
+        color: #111111;
+    }
+
+    [data-testid="stSidebar"] {
+        background: #f3f0ff;
+        color: #111111;
+    }
+
+    .stApp p,
+    .stApp span,
+    .stApp label,
+    .stApp h1,
+    .stApp h2,
+    .stApp h3,
+    .stApp li,
+    [data-testid="stMarkdownContainer"] {
+        color: #111111 !important;
+    }
+
+    .stApp textarea,
+    .stApp input {
+        color: #111111 !important;
+        background: #ffffff !important;
+    }
+
+    .stApp textarea::placeholder,
+    .stApp input::placeholder {
+        color: #555555 !important;
+        opacity: 1;
+    }
+
+    .stApp button[kind="primary"] {
+        background: #6546d5 !important;
+        color: #ffffff !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
