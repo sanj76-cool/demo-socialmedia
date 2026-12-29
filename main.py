@@ -42,9 +42,16 @@ st.markdown(
         opacity: 1;
     }
 
+        .stApp button {
+        background-color: #eeeeee !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+    }
+
     .stApp button[kind="primary"] {
-        background: #6546d5 !important;
+        background-color: #6546d5 !important;
         color: #ffffff !important;
+        border: none !important;
     }
     </style>
     """,
