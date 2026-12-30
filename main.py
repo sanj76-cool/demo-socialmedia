@@ -112,9 +112,10 @@ if st.session_state.orbit_user is None:
                     "id": result.user.id,
                     "email": result.user.email,
                 }
-                st.rerun()
-        except Exception:
-            st.error("Could not sign in or create the account. Check your details and Supabase setup.")
+                st.rerun
+                
+        except Exception as error:
+            st.error(f"Authentication error: {error}")
 
     st.stop()
 
