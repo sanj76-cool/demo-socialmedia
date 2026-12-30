@@ -1,4 +1,5 @@
 import streamlit as st
+from supabase import create_client
 
 st.set_page_config(page_title="Orbit", page_icon="🌙", layout="centered")
 
@@ -57,6 +58,70 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+supabase = create_client(
+    st.secrets["supabase"]["url"],
+    st.secrets["supabase"]["anon_key"],
+)
+
+if "orbit_user" not in st.session_state:
+    st.session_state.orbit_user = None
+
+if st.session_state.orbit_user is None:
+    st.title("Welcome to Orbit")
+    mode = st.radio("Choose an option", ["Sign in", "Create account"])
+
+    with st.form("auth_form"):
+        username = ""
+        if mode == "Create account":
+            username = st.text_input("Username")
+        email = st.text_input("Email")
+        password = st.text_input("Password", type="password")
+        submit = st.form_submit_button(mode, type="primary")
+
+    if submit:
+        try:
+            if mode == "Create account":
+                if not username.strip():
+                    st.error("Enter a username.")
+                    st.stop()
+                if len(password) < 8:
+                    st.error("Use a password with at least 8 characters.")
+                    st.stop()
+
+                result = supabase.auth.sign_up({
+                    "email": email,
+                    "password": password,
+                    "options": {"data": {"username": username.strip()}},
+                })
+
+                if result.session is None:
+                    st.success("Check your email to confirm your account, then sign in.")
+                else:
+                    st.session_state.orbit_user = {
+                        "id": result.user.id,
+                        "email": result.user.email,
+                    }
+                    st.rerun()
+            else:
+                result = supabase.auth.sign_in_with_password({
+                    "email": email,
+                    "password": password,
+                })
+                st.session_state.orbit_user = {
+                    "id": result.user.id,
+                    "email": result.user.email,
+                }
+                st.rerun()
+        except Exception:
+            st.error("Could not sign in or create the account. Check your details and Supabase setup.")
+
+    st.stop()
+
+st.sidebar.write(f"Signed in: {st.session_state.orbit_user['email']}")
+if st.sidebar.button("Sign out"):
+    st.session_state.orbit_user = None
+    st.rerun()
 
 # Demo posts live only in this browser session.
 if "posts" not in st.session_state:
